@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This file defines the general development standards Codex must follow when working on AlphaSys or Techn codebases.
+This file defines the general development standards Codex must follow for projects governed by this repository, including AlphaSys and Techn products and standalone WordPress function or block source.
 
-These standards apply unless a more specific project, plugin, theme, or client specification overrides them.
+These standards apply unless a more specific project, plugin, theme, or client specification overrides them. Use the [standards index](Readme.md#choose-the-applicable-standards) to select the WordPress function, block or plugin standard by delivery type. Do not apply plugin packaging and release rules to a standalone source repository solely because it contains WordPress PHP code.
 
 For user-facing or administrator-facing work, also follow `Branding_and_UX_standards.md`.
 

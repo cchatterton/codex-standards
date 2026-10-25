@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This standard defines how AlphaSys and Techn WordPress plugins should be scaffolded, named, organised, and handed to Codex for development.
+This standard defines how AlphaSys and Techn WordPress plugins should be scaffolded, named, organised, and handed to Codex for development. Apply it to an installable plugin package, including one that contains blocks or reusable functions. For standalone source that is included by another project, use [WordPress function standards](WP_function_standards.md); for a block implementation, also use [WordPress block standards](WP_block_standards.md). A PHP file using WordPress APIs is not, by itself, a plugin.
 
 Every plugin brief should include four inputs:
 

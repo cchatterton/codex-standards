@@ -73,6 +73,8 @@ Controller integration contract version: documented by the controller release
 
 ## Repository Visibility
 
+This section applies to WordPress plugin packages delivered through the GitHub update system. It does not set the visibility of standalone function or block source repositories.
+
 The default distribution uses public repositories and publicly downloadable release ZIP assets, without requiring a GitHub token on WordPress sites.
 
 Private distribution requires an explicit specification and authenticated catalogue/package delivery. Never embed private credentials in plugin packages, catalogue metadata, browser links, or client-side code.
