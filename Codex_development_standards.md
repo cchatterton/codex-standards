@@ -39,6 +39,12 @@ Codex must work from the provided specification.
 - Follow existing project conventions before introducing new patterns.
 - Deliver the smallest complete solution that satisfies the specification.
 
+### Automation and Human Control
+
+- Add automation, inferred values, or automatic defaults only when explicitly requested by the specification or the user.
+- Give authorised users a way to review and change decisions that affect business behaviour or saved configuration through an existing settings screen, form, or other supported configuration interface. They must be able to make the correction without a code change or deployment.
+- When a required business value is missing and no approved default applies, ask for it before saving the configuration or applying dependent changes. For example, ask for an agreement's effective month before creating a renewal and transferring its balance. The date someone processes the renewal is a separate value.
+
 ---
 
 ## Naming Standards

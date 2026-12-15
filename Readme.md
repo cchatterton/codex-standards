@@ -44,6 +44,7 @@ Codex must:
 - Follow the existing repository structure
 - Use established naming conventions
 - Avoid inventing scope
+- Add automation only when explicitly requested and keep business configuration editable without code changes. See [Automation and Human Control](Codex_development_standards.md#automation-and-human-control)
 - Avoid unrelated refactoring
 - Avoid unnecessary dependencies
 - Preserve existing behaviour unless explicitly instructed otherwise
