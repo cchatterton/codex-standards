@@ -4,12 +4,13 @@
 
 This standard defines how AlphaSys and Techn WordPress plugins should be scaffolded, named, organised, and handed to Codex for development. Apply it to an installable plugin package, including one that contains blocks or reusable functions. For standalone source that is included by another project, use [WordPress function standards](WP_function_standards.md); for a block implementation, also use [WordPress block standards](WP_block_standards.md). A PHP file using WordPress APIs is not, by itself, a plugin.
 
-Every plugin brief should include four inputs:
+Every plugin brief should include the following inputs:
 
 1. Codex Code Standards Sheet
 2. Codex Plugin Standards Sheet
 3. Branding and UX Standards Sheet
 4. Plugin-specific specification
+5. [Codex testing standards](Codex_testing_standards.md)
 
 The plugin-specific specification should declare one interface branding mode:
 
@@ -381,6 +382,17 @@ All plugin code must follow WordPress security basics:
 
 ---
 
+## Plugin Validation
+
+Apply the [Codex testing standards](Codex_testing_standards.md) to the affected feature and release candidate. In addition to the existing PHP compatibility baseline:
+
+- Run WordPress Plugin Check where applicable, review findings and resolve release-blocking issues. Record tooling limitations or justified findings; a scan is not a substitute for runtime tests.
+- Test installation, activation, deactivation/reactivation, and upgrade from the previous supported release as applicable. Verify migrations preserve data and uninstall follows the declared retention policy; never test destructive operations on live data.
+- Exercise affected admin actions, REST/AJAX endpoints and public flows using appropriate permitted and denied roles, including capability checks and nonce protection where relevant. Check missing or incompatible dependencies and integration retry paths where affected.
+- Record actual WordPress/PHP versions tested; verify the packaged artifact and, for GitHub-distributed plugins, retain all required controller and catalogue checks.
+
+---
+
 # Data Storage
 
 Prefer WordPress-native storage first:
@@ -521,7 +533,7 @@ When building a plugin from this standard, Codex must:
 10. Produce working WordPress-native PHP, JS, and CSS
 11. Prioritise readable code over clever code
 12. Ask only if a missing decision blocks implementation
-13. Treat changes to distributable plugin files as release work by default
+13. Treat changes to distributable plugin files as release work by default; satisfy the applicable testing and release readiness requirements before publishing
 14. Follow the repository's complete version, changelog, ZIP, commit, push, tag, and release process without requiring a separate release prompt
 15. Verify the published release and expected ZIP asset, then update/push the matching author controller’s catalogue and verify the public raw JSON advertises that exact version/tag/asset/checksum before reporting completion. This applies to every stable feature-plugin and controller release; a stale/missing/unpublished catalogue entry means delivery is incomplete. Follow the concrete catalogue-publication commands in WP_plugin_github_update_standard.md.
 
@@ -532,7 +544,7 @@ If there is a conflict between documents, priority order is:
 1. Plugin-specific specification
 2. Codex Plugin Standards Sheet
 3. Branding and UX Standards Sheet
-4. Codex Code Standards Sheet
+4. Codex Code Standards Sheet and Codex Testing Standards
 
 ## PHP compatibility baseline
 
