@@ -20,6 +20,7 @@ Use this standard when the deliverable defines a custom WordPress block type for
 
 ## Validation and Delivery
 
+- Apply the [Codex testing standards](Codex_testing_standards.md). Check representative existing content, malformed or missing attributes, relevant access controls and regressions in the host editor or theme.
 - Verify insertion, editing, saving, reopening, front-end rendering and responsive behaviour in the supported WordPress version. Test any dynamic render callback and changes to existing saved content.
 - Run the relevant build, syntax and lint checks. Record the tested WordPress/PHP versions and any host-specific steps.
 - Commit and push under the repository's established workflow. When the block ships as a plugin, follow that plugin's full version, package and release process. For a standalone source block, use its own established distribution process instead.
