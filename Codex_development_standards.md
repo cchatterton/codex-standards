@@ -6,7 +6,7 @@ This file defines the general development standards Codex must follow for projec
 
 These standards apply unless a more specific project, plugin, theme, or client specification overrides them. Use the [standards index](Readme.md#choose-the-applicable-standards) to select the WordPress function, block or plugin standard by delivery type. Do not apply plugin packaging and release rules to a standalone source repository solely because it contains WordPress PHP code.
 
-For user-facing or administrator-facing work, also follow `Branding_and_UX_standards.md`.
+For user-facing or administrator-facing work, also follow `Branding_and_UX_standards.md`. Apply the [Codex testing standards](Codex_testing_standards.md) to all changes.
 
 ---
 
@@ -315,21 +315,7 @@ Code should largely explain itself.
 
 For WordPress plugin work, also follow `WP_plugin_standards.md`: every distributable plugin must declare a GPL-compatible licence in its header, include a `LICENSE` file, and include a WordPress.org-format `readme.txt`. A GitHub `readme.md` is optional and never substitutes for `readme.txt`.
 
-Before completing work:
-
-### Verify
-
-- Functionality works as specified.
-- Existing functionality remains unaffected.
-- Validation behaves correctly.
-- Error handling behaves correctly.
-- Security controls remain intact.
-
-### Include
-
-- Any required manual testing steps.
-- Any deployment considerations.
-- Any configuration requirements.
+Follow the [Codex testing standards](Codex_testing_standards.md) for acceptance criteria, risk classification, validation, recovery and test evidence. Apply any additional platform-specific checks. Record manual testing, deployment and configuration requirements where applicable.
 
 ---
 
@@ -360,7 +346,7 @@ Finishing an implementation includes delivering it through the repository's esta
 - An explicit request for a draft, local-only change, review, or no release overrides the default release requirement.
 - Never overwrite or reuse an existing release tag. Determine the next valid version from the repository's current version and published releases.
 - Use a patch version for backward-compatible fixes by default; use a minor or major version when the scope or project versioning policy requires it.
-- Run the relevant validation before publishing and verify the remote commit, tag, release, and required assets after publishing.
+- Satisfy the [testing release readiness gate](Codex_testing_standards.md#release-readiness-and-recovery) before publishing and verify the remote commit, tag, release, and required assets after publishing.
 - For Techn/AlphaSys GitHub-distributed WordPress plugins, every stable release must also update and push the matching controller catalogue, then verify its public JSON advertises the exact verified release. Follow WP_plugin_github_update_standard.md; do not omit this because the task ran in a feature-plugin repository.
 - Do not describe work as complete while required release steps remain unfinished, including catalogue publication/public verification.
 - If credentials, permissions, CI, hosting, or another external dependency blocks release, complete every safe available step and report the exact blocker and remaining action.
@@ -377,7 +363,7 @@ Codex should deliver:
 - No unfinished TODO items unless requested
 - No invented dependencies
 - Clear implementation notes
-- Clear testing notes where appropriate
+- Evidence-based testing notes, risk classification, and outstanding or blocked checks
 - Clear release status, including the version, tag, and published artifact when applicable
 
 ---
