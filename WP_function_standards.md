@@ -24,6 +24,7 @@ Do not invent a plugin author, main plugin header, `readme.txt`, updater integra
 
 ## Validation and Delivery
 
+- Apply the [Codex testing standards](Codex_testing_standards.md), assessing the risk and effects on the host project. Test changed public hooks and APIs against representative callers and check any affected persistent writes, permissions and failure paths.
 - Run PHP syntax checks on changed files. Test meaningful behaviour in WordPress, including missing dependencies, repeated inclusion, input validation, and any cache hit, expiry or invalidation paths touched by the change.
 - Compare against the supplied source when exact preservation was requested. Record what was tested and what needs a host-site check.
 - Commit and push repository changes under the established workflow. Use version tags or releases when the source library already has a distribution process or the task asks for one; do not substitute the plugin ZIP, update-controller or catalogue workflow.
